@@ -4,6 +4,32 @@
 -->	
 # Changelog
 
+## [v9.1.0](https://github.com/nextcloud-libraries/eslint-config/tree/v9.1.0) (2026-12-10)
+### 🚀 Enhancements
+* feat: add `@nextcloud/copyright` plugin with `consistent-copyright` rule [\#1501](https://github.com/nextcloud-libraries/eslint-config/pull/1501) \([susnux](https://github.com/susnux)\)
+
+### 🐛 Fixed bugs
+* fix: support multiple threshold versions for deprecated rules [\#1473](https://github.com/nextcloud-libraries/eslint-config/pull/1473) \([Antreesy](https://github.com/Antreesy)\)
+* fix: add deprecation rule for rest of migrated props [\#1472](https://github.com/nextcloud-libraries/eslint-config/pull/1472) \([Antreesy](https://github.com/Antreesy)\)
+
+### Other Changes
+* Updated dependencies
+  * Bump `@stylistic/eslint-plugin` to 6.1.0
+    * `@stylistic/exp-list-style` is now stable as `@stylistic/list-style`, it replaces `@stylistic/function-call-argument-newline` and `@stylistic/function-paren-newline`
+  * Bump `@eslint/json` to 2.1.2
+  * Bump `eslint-config-flat-gitignore` to 2.4.0
+  * Bump `eslint-plugin-antfu` to 3.3.2
+  * Bump `eslint-plugin-jsdoc` to 65.7.3
+  * Bump `eslint-plugin-perfectionist` to 5.14.0
+  * Bump `eslint-plugin-vue` to 10.13.0
+  * Bump `fast-xml-parser` to 5.12.1
+  * Bump `globals` to 17.15.0
+  * Bump `semver` to 7.8.6
+  * Bump `sort-package-json` to 4.1.0
+  * Bump `typescript-eslint` to 8.74.0
+* ci: update workflows from organization [\#1579](https://github.com/nextcloud-libraries/eslint-config/pull/1579) \([susnux](https://github.com/susnux)\)
+
+
 ## [v9.0.1](https://github.com/nextcloud-libraries/eslint-config/tree/v9.0.1) (2026-07-07)
 ### Fixed
 * fix(vue): error on `vue/attributes-order` and `vue/order-in-components` instead of warn [\#1445](https://github.com/nextcloud-libraries/eslint-config/pull/1445) \([susnux](https://github.com/susnux)\)
