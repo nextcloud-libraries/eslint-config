@@ -52,7 +52,7 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-vue": "^10.12.1",
     "fast-xml-parser": "^5.12.1",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "semver": "^7.8.6",
     "sort-package-json": "^4.1.0",
     "typescript-eslint": "^8.74.0"
