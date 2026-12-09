@@ -48,7 +48,7 @@
     "@stylistic/eslint-plugin": "^6.0.1",
     "eslint-config-flat-gitignore": "^2.4.0",
     "eslint-plugin-antfu": "^3.3.1",
-    "eslint-plugin-jsdoc": "^65.7.2",
+    "eslint-plugin-jsdoc": "^65.7.3",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-vue": "^10.13.0",
     "fast-xml-parser": "^5.12.1",
