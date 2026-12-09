@@ -11,6 +11,9 @@ type CallExpression = Parameters<NonNullable<Rule.NodeListener['CallExpression']
 
 type Method = 'emit' | 'broadcast'
 
+// Nodes holding a list of statements, one of them can be removed without changing the others
+const STATEMENT_LISTS = new Set(['BlockStatement', 'Program', 'SwitchCase', 'StaticBlock'])
+
 interface ScopeCalls {
 	emits: { name: string, node: CallExpression }[]
 	broadcasts: Set<string>
@@ -89,23 +92,39 @@ const rule: Rule.RuleModule = {
 		}
 
 		/**
-		 * Remove the statement of an emit() call along with its line
+		 * Remove the statement of an emit() call, along with its line when it is alone on it
 		 *
 		 * @param node - The emit() call
 		 */
 		function fix(node: CallExpression): Rule.ReportFixer | undefined {
 			const statement = node.parent
-			if (statement.type !== 'ExpressionStatement') {
+			// Removing the body of an if, loop or label would change or break the code around it
+			if (statement.type !== 'ExpressionStatement' || !STATEMENT_LISTS.has(statement.parent.type)) {
 				return undefined
 			}
 
 			const text = context.sourceCode.getText()
+			const isBlank = (index: number) => text[index] === ' ' || text[index] === '\t'
 			let [start, end] = statement.range!
-			while (start > 0 && (text[start - 1] === '\t' || text[start - 1] === ' ')) {
-				start--
+			let before = start
+			while (before > 0 && isBlank(before - 1)) {
+				before--
 			}
-			if (text[end] === '\n') {
-				end++
+			let after = end
+			while (after < text.length && isBlank(after)) {
+				after++
+			}
+
+			if (before > 0 && text[before - 1] !== '\n') {
+				// Code before it on the same line
+				start = before
+			} else if (text.startsWith('\r\n', after)) {
+				[start, end] = [before, after + 2]
+			} else if (after === text.length || text[after] === '\n') {
+				[start, end] = [before, after + 1]
+			} else {
+				// Code after it on the same line, keep the indentation
+				end = after
 			}
 			return (fixer) => fixer.removeRange([start, end])
 		}

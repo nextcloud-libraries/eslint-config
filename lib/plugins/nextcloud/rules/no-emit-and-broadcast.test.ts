@@ -106,6 +106,49 @@ function save() {
 				output: null,
 				errors: [{ messageId: 'emitAndBroadcast' }],
 			},
+			{
+				// Reported but not fixed when the emit() is the body of an if
+				code: `import { broadcast, emit } from '@nextcloud/event-bus'
+function save(changed) {
+	if (changed) emit('files:node:updated', node)
+	else emit('files:node:updated', other)
+	broadcast('files:node:updated', node)
+}`,
+				output: null,
+				errors: [{ messageId: 'emitAndBroadcast' }, { messageId: 'emitAndBroadcast' }],
+			},
+			{
+				// Code before it on the same line stays on its line
+				code: `import { broadcast, emit } from '@nextcloud/event-bus'
+function save() {
+	broadcast('files:node:updated', node); emit('files:node:updated', node)
+	return node
+}`,
+				output: `import { broadcast, emit } from '@nextcloud/event-bus'
+function save() {
+	broadcast('files:node:updated', node);
+	return node
+}`,
+				errors: [{ messageId: 'emitAndBroadcast' }],
+			},
+			{
+				// Code after it on the same line keeps its indentation
+				code: `import { broadcast, emit } from '@nextcloud/event-bus'
+function save() {
+	emit('files:node:updated', node); broadcast('files:node:updated', node)
+}`,
+				output: `import { broadcast, emit } from '@nextcloud/event-bus'
+function save() {
+	broadcast('files:node:updated', node)
+}`,
+				errors: [{ messageId: 'emitAndBroadcast' }],
+			},
+			{
+				// CRLF line endings
+				code: "import { broadcast, emit } from '@nextcloud/event-bus'\r\nfunction save() {\r\n\temit('files:node:updated', node)\r\n\tbroadcast('files:node:updated', node)\r\n}",
+				output: "import { broadcast, emit } from '@nextcloud/event-bus'\r\nfunction save() {\r\n\tbroadcast('files:node:updated', node)\r\n}",
+				errors: [{ messageId: 'emitAndBroadcast' }],
+			},
 		],
 	})
 })
