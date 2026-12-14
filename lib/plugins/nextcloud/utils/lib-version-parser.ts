@@ -15,6 +15,26 @@ import { compare, gte, major } from 'semver'
 const cachedMap = new Map<string, (...versions: string[]) => boolean>()
 
 /**
+ * Find the package.json of the `@nextcloud/vue` package used by the linted file.
+ *
+ * @param options Options
+ * @param options.cwd The current working directory
+ * @param options.physicalFilename The real filename where ESLint is linting currently
+ * @return The path of the package.json, or undefined if the library is not installed
+ */
+export function findLibPackageJson({ cwd, physicalFilename }: { cwd: string, physicalFilename: string }): string | undefined {
+	const sourceFile = isAbsolute(physicalFilename)
+		? resolve(physicalFilename)
+		: resolve(cwd, physicalFilename)
+
+	try {
+		return findPackageJSON('@nextcloud/vue', pathToFileURL(sourceFile))
+	} catch {
+		return undefined
+	}
+}
+
+/**
  * Create a callback that checks whether the installed library version satisfies
  * a minimal required version.
  *
@@ -31,18 +51,7 @@ const cachedMap = new Map<string, (...versions: string[]) => boolean>()
  * @return Function validator, return a boolean whether current version satisfies minimal required for the rule
  */
 export function createLibVersionValidator({ cwd, physicalFilename }: { cwd: string, physicalFilename: string }): ((...versions: string[]) => boolean) {
-	// Try to find package.json of the nextcloud-vue package
-	const sourceFile = isAbsolute(physicalFilename)
-		? resolve(physicalFilename)
-		: resolve(cwd, physicalFilename)
-
-	let packageJsonPath: string | undefined
-	try {
-		packageJsonPath = findPackageJSON('@nextcloud/vue', pathToFileURL(sourceFile))
-	} catch {
-		packageJsonPath = undefined
-	}
-
+	const packageJsonPath = findLibPackageJson({ cwd, physicalFilename })
 	if (!packageJsonPath) {
 		return () => false
 	}
