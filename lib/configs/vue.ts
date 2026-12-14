@@ -175,6 +175,7 @@ export function vue(options: ConfigOptions): Linter.Config[] {
 			rules: {
 				'@nextcloud/no-deprecated-library-exports': 'error',
 				'@nextcloud/no-deprecated-library-props': 'error',
+				'@nextcloud/prefer-library-subpath-imports': 'warn',
 			},
 			name: 'nextcloud/vue/migration-rules',
 		},

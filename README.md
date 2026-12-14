@@ -155,6 +155,11 @@ Rules:
 - `l10n-non-breaking-space`
   - Enforce non-breaking spaces before ellipsis
   - Included as `error` level in recommended configuration
+- `prefer-library-subpath-imports`
+  - Report imports from the `@nextcloud/vue` package entry point, as those bundle all components of the library.
+    Import from the subpaths instead, e.g. `@nextcloud/vue/components/NcButton`.
+    Imports of components only are fixable.
+  - Included as `warn` level in recommended configuration (for `@nextcloud/vue` 8.23.0 and newer)
 
 #### Adding custom overrides
 
