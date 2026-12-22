@@ -54,7 +54,7 @@
     "fast-xml-parser": "^5.12.1",
     "globals": "^17.15.0",
     "semver": "^7.8.6",
-    "sort-package-json": "^4.1.0",
+    "sort-package-json": "^4.2.0",
     "typescript-eslint": "^8.75.0"
   },
   "devDependencies": {
