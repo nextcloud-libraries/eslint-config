@@ -116,6 +116,9 @@ export function vue(options: ConfigOptions): Linter.Config[] {
 				// Warn on unused props
 				'vue/no-unused-properties': 'warn',
 
+				// Disabled by typescript-eslint, but scripts without lang="ts" are not type checked
+				'no-undef': 'error',
+
 				// This rule does not work in vue files, we must use the vue one
 				'no-irregular-whitespace': 'off',
 				'vue/no-irregular-whitespace': 'error',

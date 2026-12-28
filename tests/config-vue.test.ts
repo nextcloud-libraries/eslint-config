@@ -52,3 +52,11 @@ test('Formatting', async () => {
 		line: 34, // 'my-icon' vs 'myIcon'
 	})
 })
+
+test.each(['<script>', '<script setup>', '<script setup lang="ts">'])('Report undefined variables in %s', async (tag) => {
+	const results = await eslint.lintText(`${tag}\nMissingImport.call()\n</script>\n`, { filePath: 'src/MissingImport.vue' })
+	expect(results).toHaveIssue({
+		ruleId: 'no-undef',
+		line: 2,
+	})
+})
